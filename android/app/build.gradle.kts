@@ -50,6 +50,8 @@ android {
 
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_11.toString()
+        // SPIKE: the AAR's Kotlin metadata is 2.5.0, the app's Kotlin plugin 2.2.20 reads up to 2.3.0.
+        freeCompilerArgs += "-Xskip-metadata-version-check"
     }
 
     defaultConfig {
@@ -78,4 +80,9 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // SPIKE: talktofit-3d-exercises v2.2.4. A local AAR carries no POM, so it adds no Gradle dependencies.
+    implementation(files("libs/exercise-player.aar"))
 }

@@ -1,4 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- SPIKE: the AAR declares minSdk 31. This lets the app keep its own minSdk (24); the view is only created on API 31+. -->
+    <uses-sdk tools:overrideLibrary="app.talktofit.exerciseplayer" />
+    <!-- SPIKE: the data download needs this. Flutter's debug and profile manifests have it, the release manifest does not. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 10 and older: read the backup in Documents/Fitsanny (32 covers the Permission.storage fallback). -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <!-- Android 10 and older: write the backup to Documents/Fitsanny (same fallback). -->

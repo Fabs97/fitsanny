@@ -1,5 +1,6 @@
 import java.util.Properties
 import java.io.FileInputStream
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -35,6 +36,11 @@ if (releasePackagingRequested) {
 dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
     implementation("com.google.android.material:material:1.13.0")
+    // TalktoFit exercise player (upstream talktofit-3d-exercises v2.2.4, MIT), used as a plain View without Compose.
+    // Source: https://github.com/cihataykas/talktofit-3d-exercises/releases/download/v2.2.4/exercise-player.aar
+    // sha256: 5d6d9e59efabc75934ebb437642cc4d97053a98ff7d4e3e0db1b617941affee2
+    // A local AAR has no POM, so it adds no Gradle dependencies. Check the hash before replacing the file.
+    implementation(files("libs/exercise-player.aar"))
 }
 
 
@@ -48,13 +54,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
     }
 
     defaultConfig {
         applicationId = "com.fabs.fitsanny"
-        minSdk = flutter.minSdkVersion
+        // Android 13. The exercise player AAR needs 31; the owner decided to raise the whole app to 33.
+        minSdk = 33
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

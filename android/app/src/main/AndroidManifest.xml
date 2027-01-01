@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The TalktoFit exercise data is downloaded on demand. Flutter's debug and profile manifests have this; release does not. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 10 and older: read the backup in Documents/Fitsanny (32 covers the Permission.storage fallback). -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <!-- Android 10 and older: write the backup to Documents/Fitsanny (same fallback). -->

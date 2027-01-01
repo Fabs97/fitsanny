@@ -7,6 +7,11 @@ import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 // Historical schemas, as shipped before the later upgrade steps.
+const _exerciseNameV6 = '''
+CREATE TABLE exercise_name(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT UNIQUE
+)''';
 const _trainingV1 = '''
 CREATE TABLE training(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT)''';
 const _trainingExercisesV5 = '''
@@ -97,7 +102,13 @@ void main() {
   };
 
   Future<void> expectCurrentSchema(Database db) async {
-    expect(await db.getVersion(), 6);
+    expect(await db.getVersion(), 7);
+    expect(
+      await columns(db, 'exercise_name'),
+      containsAll(['catalog_id', 'archived']),
+    );
+    // A user with exercises still has the one-time catalog mapping ahead.
+    expect(await db.query('catalog_migration'), isEmpty);
     expect(await columns(db, 'training'), contains('description'));
     expect(await columns(db, 'goal'), contains('target_type'));
     expect(
@@ -115,7 +126,7 @@ void main() {
 
   test('upgrades a version 1 database and keeps its rows', () async {
     final db = await upgradeFrom(1, [
-      createExerciseNameTableQuery,
+      _exerciseNameV6,
       createExerciseTableQuery,
       _trainingV1,
       _trainingExercisesV5,
@@ -131,7 +142,7 @@ void main() {
     final db = await upgradeFrom(
       3,
       [
-        createExerciseNameTableQuery,
+        _exerciseNameV6,
         createExerciseTableQuery,
         createTrainingTableQuery,
         _trainingExercisesV5,
@@ -156,7 +167,7 @@ void main() {
     final db = await upgradeFrom(
       5,
       [
-        createExerciseNameTableQuery,
+        _exerciseNameV6,
         createExerciseTableQuery,
         createTrainingTableQuery,
         _trainingExercisesV5,

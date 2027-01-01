@@ -6,6 +6,7 @@ enum DatabaseTablesEnum {
   log,
   set,
   goal,
+  catalogMigration,
 }
 
 String getDatabaseTable(DatabaseTablesEnum table) {
@@ -24,6 +25,8 @@ String getDatabaseTable(DatabaseTablesEnum table) {
       return 'sets';
     case DatabaseTablesEnum.goal:
       return 'goal';
+    case DatabaseTablesEnum.catalogMigration:
+      return 'catalog_migration';
   }
 }
 

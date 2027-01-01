@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:fitsanny/utils/database_constants.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fitsanny/bloc/database/database_create_queries.dart';
+import 'package:fitsanny/model/catalog.dart';
 import 'package:fitsanny/services/file_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +12,7 @@ import 'package:sqflite/sqflite.dart';
 part 'database_state.dart';
 
 class DatabaseCubit extends Cubit<DatabaseState> {
-  static const int version = 6;
+  static const int version = 7;
   static const String _dbName = 'fitsanny.db';
 
   DatabaseCubit() : super(InitialDatabaseState());
@@ -64,6 +65,7 @@ class DatabaseCubit extends Cubit<DatabaseState> {
           await db.execute(createLoggerTableQuery);
           await db.execute(createSetTableQuery);
           await db.execute(createGoalTableQuery);
+          await migrateDatabaseToVersion7(db);
         },
         onUpgrade: upgradeDatabase,
       );
@@ -102,6 +104,9 @@ class DatabaseCubit extends Cubit<DatabaseState> {
       debugPrint('⚠️ Missing goal table, creating it now...');
       await database!.execute(createGoalTableQuery);
     }
+
+    // Catalog link columns and mapping status, for backups made before them.
+    await migrateDatabaseToVersion7(database!);
 
     // Every column added by a migration.
     const addedColumns = [
@@ -144,7 +149,8 @@ class DatabaseCubit extends Cubit<DatabaseState> {
     }
   }
 
-  Future<void> _insertDefaultExercises() => insertDefaultExercises(database!);
+  Future<void> _insertDefaultExercises() =>
+      insertDefaultExercises(database!, seedBaseExercises: false);
 }
 
 /// The `onUpgrade` callback of the app database, top-level so tests can run it.
@@ -225,11 +231,48 @@ Future<void> upgradeDatabase(
   if (oldVersion < 6) {
     await migrateDatabaseToVersion6(db);
   }
+
+  // Version 7: link exercise names to the bundled catalog.
+  if (oldVersion < 7) {
+    await migrateDatabaseToVersion7(db);
+  }
 }
 
-Future<void> insertDefaultExercises(Database db) async {
+/// Adds the catalog link columns and the mapping-status table. Safe to run on
+/// a database that already has them, so restored backups can be repaired too.
+///
+/// The one-time mapping stays pending while user exercises exist. With none
+/// (a fresh install) there is nothing to map, so it is marked done.
+Future<void> migrateDatabaseToVersion7(DatabaseExecutor db) async {
+  final table = getDatabaseTable(DatabaseTablesEnum.exerciseName);
+  final columns = await db.rawQuery('PRAGMA table_info($table)');
+  if (!columns.any((column) => column['name'] == 'catalog_id')) {
+    await db.execute('ALTER TABLE $table ADD COLUMN catalog_id TEXT');
+  }
+  if (!columns.any((column) => column['name'] == 'archived')) {
+    await db.execute(
+      'ALTER TABLE $table ADD COLUMN archived INTEGER NOT NULL DEFAULT 0',
+    );
+  }
+
+  await db.execute(createCatalogMigrationTableQuery);
+  await db.rawInsert(
+    'INSERT OR IGNORE INTO ${getDatabaseTable(DatabaseTablesEnum.catalogMigration)} '
+    '(id, catalog_version, matched, archived, completed_at) '
+    "SELECT 1, ?, 0, 0, ? WHERE NOT EXISTS (SELECT 1 FROM $table)",
+    [Catalog.version, DateTime.now().toUtc().toIso8601String()],
+  );
+}
+
+/// Gives every exercise name its `exercise` row. With [seedBaseExercises] it
+/// first inserts the legacy starter names, which tests still use; the app no
+/// longer seeds them because the bundled catalog replaces that list.
+Future<void> insertDefaultExercises(
+  Database db, {
+  bool seedBaseExercises = true,
+}) async {
   await db.transaction((txn) async {
-    for (final name in baseExercises) {
+    for (final name in seedBaseExercises ? baseExercises : const <String>[]) {
       await txn.insert(
         getDatabaseTable(DatabaseTablesEnum.exerciseName),
         {'name': name},

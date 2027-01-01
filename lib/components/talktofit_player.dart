@@ -63,6 +63,10 @@ class TalktoFitPlayerController {
 
   Future<void> setSpeed(double speed) => _call('setSpeed', {'speed': speed});
 
+  /// Plays or pauses the loop. The player plays after a load.
+  Future<void> setPlaying(bool playing) =>
+      _call('setPlaying', {'playing': playing});
+
   /// 1 is the first muscle of the exercise. Null shows all muscles.
   Future<void> selectMuscle(int? muscle) =>
       _call('selectMuscle', {'muscle': muscle});
@@ -93,6 +97,7 @@ class TalktoFitPlayer extends StatefulWidget {
     required this.exerciseId,
     this.sex = TalktoFitSex.male,
     this.speed = 1,
+    this.playing = true,
     this.muscle,
     this.mistakeId,
     this.showWrongForm = true,
@@ -106,6 +111,9 @@ class TalktoFitPlayer extends StatefulWidget {
   final String exerciseId;
   final TalktoFitSex sex;
   final double speed;
+
+  /// False pauses the loop. It plays by default.
+  final bool playing;
 
   /// 1 is the first muscle of the exercise. Null shows all muscles.
   final int? muscle;
@@ -161,6 +169,7 @@ class _TalktoFitPlayerState extends State<TalktoFitPlayer> {
     controller
         .setMistake(widget.mistakeId, wrong: widget.showWrongForm)
         .catchError(_report);
+    if (!widget.playing) controller.setPlaying(false).catchError(_report);
     widget.onReady?.call();
   }
 
@@ -185,6 +194,9 @@ class _TalktoFitPlayerState extends State<TalktoFitPlayer> {
     }
     if (old.speed != widget.speed) {
       controller.setSpeed(widget.speed).catchError(_report);
+    }
+    if (old.playing != widget.playing) {
+      controller.setPlaying(widget.playing).catchError(_report);
     }
     if (old.muscle != widget.muscle) {
       controller.selectMuscle(widget.muscle).catchError(_report);

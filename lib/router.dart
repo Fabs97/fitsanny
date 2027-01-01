@@ -1,6 +1,8 @@
 import 'package:fitsanny/bloc/database/database_cubit.dart';
 import 'package:fitsanny/bloc/goal/goal_detail_cubit.dart';
 import 'package:fitsanny/model/goal.dart';
+import 'package:fitsanny/model/catalog_exercise.dart';
+import 'package:fitsanny/pages/exercise/exercise_view_page.dart';
 import 'package:fitsanny/pages/goals/goal_detail_page.dart';
 import 'package:fitsanny/pages/goals/goal_form_page.dart';
 import 'package:fitsanny/pages/goals/goals_page.dart';
@@ -117,6 +119,13 @@ final _router = GoRouter(
     ),
     // Full-screen pages: no shell app bar or bottom bar. A log in progress has
     // no bottom bar, so no stray tap reaches the centre button or a tab.
+    // The 3D exercise view opens from a picker row's preview button, with the
+    // catalog exercise as `extra`.
+    GoRoute(
+      path: '/exercise',
+      builder: (context, state) =>
+          ExerciseViewPage(exercise: state.extra as CatalogExercise),
+    ),
     // '/goals/new' comes before '/goals/:id' so "new" is not read as an id.
     GoRoute(
       path: '/log/new',

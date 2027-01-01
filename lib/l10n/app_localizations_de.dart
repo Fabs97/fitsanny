@@ -764,4 +764,289 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get announceAllSetsLogged =>
       'Alle Sätze erfasst. Protokoll speichern.';
+
+  @override
+  String pickerPreviewTooltip(String name) {
+    return '3D-Vorschau von $name';
+  }
+
+  @override
+  String get archivedGroup => 'Archiviert';
+
+  @override
+  String archivedUsedLogs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Protokollen verwendet',
+      one: 'In $count Protokoll verwendet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archivedUnused => 'In keinem Protokoll verwendet';
+
+  @override
+  String get yourExercise => 'Deine Übung';
+
+  @override
+  String createNamed(String q) {
+    return '„$q“ erstellen';
+  }
+
+  @override
+  String get playerPlay => 'Abspielen';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String playerDownloading(int p) {
+    return 'Wird geladen… $p %';
+  }
+
+  @override
+  String playerBodyLine(String body) {
+    return 'Körper: $body. Ändere ihn im Profil.';
+  }
+
+  @override
+  String get playerStageLabel => '3D-Vorschau der Übung';
+
+  @override
+  String mistakeStage(String label) {
+    return 'Häufiger Fehler: $label';
+  }
+
+  @override
+  String get formLabel => 'Ausführung';
+
+  @override
+  String get formGood => 'Saubere Ausführung';
+
+  @override
+  String get formMistake => 'Häufiger Fehler';
+
+  @override
+  String get whichMistake => 'Welcher Fehler';
+
+  @override
+  String get speedLabel => 'Geschwindigkeit';
+
+  @override
+  String get musclesTitle => 'Muskeln';
+
+  @override
+  String get muscleMain => 'Haupt';
+
+  @override
+  String get muscleSupport => 'Unterstützend';
+
+  @override
+  String get infoApprox =>
+      'Die Animation ist eine Annäherung; der Körper kann sich leicht mit Geräten überschneiden.';
+
+  @override
+  String get infoColours =>
+      'Die Farben zeigen, welche Muskeln arbeiten und ungefähr wie stark, keine gemessene Aktivierung.';
+
+  @override
+  String get aboutTitle => 'Über diese Animationen';
+
+  @override
+  String get aboutBody =>
+      'Die Bewegungen werden aus Schlüsselposen berechnet, nicht aufgezeichnet, und dem Körpermodell fehlt das Zehengelenk. Schnelle Wiederholungen können weich wirken. Das ist keine medizinische Beratung. Die Fehleransichten zeigen häufige Ausführungsfehler; sie sind keine Trainings- oder Verletzungsberatung.';
+
+  @override
+  String get openFailedTitle => 'Die Animation konnte nicht geladen werden';
+
+  @override
+  String get openFailedBody =>
+      'Der Download wurde nicht abgeschlossen. Bitte versuche es erneut.';
+
+  @override
+  String get noConnectionTitle => 'Keine Verbindung';
+
+  @override
+  String get noConnectionBody =>
+      'Verbinde dich mit WLAN oder mobilen Daten, um diese Animation zu laden. Bereits geöffnete Animationen funktionieren offline.';
+
+  @override
+  String get retry => 'Erneut versuchen';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String get migTitle => 'Deine Übungen';
+
+  @override
+  String migLeadList(int count) {
+    return 'FitSanny hat jetzt eine Liste mit $count Übungen, jede mit einer 3D-Vorschau.';
+  }
+
+  @override
+  String migLeadCompared(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Wir haben deine $n Übungen mit der Liste verglichen.',
+      one: 'Wir haben deine $n Übung mit der Liste verglichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get migMatched => 'der Übungsliste zugeordnet';
+
+  @override
+  String get migMatchedBody =>
+      'Gleiche Übungen, gleicher Verlauf. Deine Protokolle, Trainings und Ziele funktionieren wie zuvor.';
+
+  @override
+  String get migArchived => 'unter Archiviert behalten';
+
+  @override
+  String get migArchivedBody =>
+      'Sie bleiben in deinem Verlauf, und du kannst sie weiterhin auswählen, wenn du eine Übung hinzufügst.';
+
+  @override
+  String migReview(int n) {
+    return 'Die $n Zuordnungen prüfen';
+  }
+
+  @override
+  String get migReviewHint =>
+      'Entferne das Häkchen, um eine Übung stattdessen unter Archiviert zu behalten.';
+
+  @override
+  String migMatchedTo(String name) {
+    return 'Zugeordnet zu: $name';
+  }
+
+  @override
+  String get migDone => 'Fertig';
+
+  @override
+  String migCount(int m, int a) {
+    return '$m zugeordnet, $a unter Archiviert behalten';
+  }
+
+  @override
+  String get migConfirm => 'Bestätigen';
+
+  @override
+  String get migWorking => 'Wird aktualisiert…';
+
+  @override
+  String get migTryAgain => 'Erneut versuchen';
+
+  @override
+  String get migAllSet => 'Deine Übungen sind aktualisiert';
+
+  @override
+  String migAllSetBody(int m, int a) {
+    return 'Der Übungsliste zugeordnet: $m. Unter Archiviert behalten: $a. Deine Protokolle sehen aus wie zuvor.';
+  }
+
+  @override
+  String get migContinue => 'Weiter';
+
+  @override
+  String get migError => 'Die Aktualisierung konnte nicht abgeschlossen werden';
+
+  @override
+  String get migErrorBody =>
+      'Deine Übungen sind genau so wie vorher. Versuche es erneut, wenn du bereit bist.';
+
+  @override
+  String get previewBodyTitle => '3D-Vorschaukörper';
+
+  @override
+  String get previewBodyHint => 'Wird in den Übungsvorschauen verwendet.';
+
+  @override
+  String get female => 'Weiblich';
+
+  @override
+  String get male => 'Männlich';
+
+  @override
+  String get licences => 'Lizenzen';
+
+  @override
+  String get licencesRegion => 'Lizenztexte';
+
+  @override
+  String get licenceSection1 => 'Übungen, Animationen und Körpermodelle';
+
+  @override
+  String get licenceSection2 => 'Modelle von Geräten und Bänken (gym3d)';
+
+  @override
+  String get muscleAbductors => 'Abduktoren';
+
+  @override
+  String get muscleAdductors => 'Adduktoren';
+
+  @override
+  String get muscleBiceps => 'Bizeps';
+
+  @override
+  String get muscleCalves => 'Waden';
+
+  @override
+  String get muscleChest => 'Brust';
+
+  @override
+  String get muscleCore => 'Rumpf';
+
+  @override
+  String get muscleForearms => 'Unterarme';
+
+  @override
+  String get muscleFrontDelts => 'Vordere Schultern';
+
+  @override
+  String get muscleGlutes => 'Gesäß';
+
+  @override
+  String get muscleHamstrings => 'Beinbeuger';
+
+  @override
+  String get muscleHipFlexors => 'Hüftbeuger';
+
+  @override
+  String get muscleLats => 'Latissimus';
+
+  @override
+  String get muscleLowerBack => 'Unterer Rücken';
+
+  @override
+  String get muscleNeck => 'Nacken';
+
+  @override
+  String get muscleObliques => 'Schräge Bauchmuskeln';
+
+  @override
+  String get muscleQuads => 'Quadrizeps';
+
+  @override
+  String get muscleRearDelts => 'Hintere Schultern';
+
+  @override
+  String get muscleSideDelts => 'Seitliche Schultern';
+
+  @override
+  String get muscleTibialis => 'Schienbeinmuskel';
+
+  @override
+  String get muscleTraps => 'Trapez';
+
+  @override
+  String get muscleTriceps => 'Trizeps';
+
+  @override
+  String get muscleUpperBack => 'Oberer Rücken';
 }

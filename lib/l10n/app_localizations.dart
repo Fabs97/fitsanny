@@ -1125,6 +1125,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All sets logged. Save the log.'**
   String get announceAllSetsLogged;
+
+  /// No description provided for @pickerPreviewTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview {name} in 3D'**
+  String pickerPreviewTooltip(String name);
+
+  /// No description provided for @archivedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archivedGroup;
+
+  /// No description provided for @archivedUsedLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Used in {count} log} other{Used in {count} logs}}'**
+  String archivedUsedLogs(int count);
+
+  /// No description provided for @archivedUnused.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used in any log'**
+  String get archivedUnused;
+
+  /// No description provided for @yourExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Your exercise'**
+  String get yourExercise;
+
+  /// No description provided for @createNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Create “{q}”'**
+  String createNamed(String q);
+
+  /// No description provided for @playerPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playerPlay;
+
+  /// No description provided for @playerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// No description provided for @playerDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {p}%'**
+  String playerDownloading(int p);
+
+  /// No description provided for @playerBodyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Body: {body}. Change it in Profile.'**
+  String playerBodyLine(String body);
+
+  /// No description provided for @playerStageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'3D exercise preview'**
+  String get playerStageLabel;
+
+  /// No description provided for @mistakeStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Common mistake: {label}'**
+  String mistakeStage(String label);
+
+  /// No description provided for @formLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get formLabel;
+
+  /// No description provided for @formGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good form'**
+  String get formGood;
+
+  /// No description provided for @formMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Common mistake'**
+  String get formMistake;
+
+  /// No description provided for @whichMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Which mistake'**
+  String get whichMistake;
+
+  /// No description provided for @speedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get speedLabel;
+
+  /// No description provided for @musclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles'**
+  String get musclesTitle;
+
+  /// No description provided for @muscleMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get muscleMain;
+
+  /// No description provided for @muscleSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get muscleSupport;
+
+  /// No description provided for @infoApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Animation is an approximation; the body may overlap equipment slightly.'**
+  String get infoApprox;
+
+  /// No description provided for @infoColours.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours show which muscles work and roughly how hard, not measured activation.'**
+  String get infoColours;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About these animations'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements are calculated from key poses, not recorded, and the body model has no toe joint. Fast lifts can look soft. This is not medical advice. The mistake views show common form errors; they are not coaching or injury advice.'**
+  String get aboutBody;
+
+  /// No description provided for @openFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the animation'**
+  String get openFailedTitle;
+
+  /// No description provided for @openFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The download didn’t finish. Please try again.'**
+  String get openFailedBody;
+
+  /// No description provided for @noConnectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get noConnectionTitle;
+
+  /// No description provided for @noConnectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to Wi-Fi or mobile data to load this animation. Animations you have already opened work offline.'**
+  String get noConnectionBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @migTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your exercises'**
+  String get migTitle;
+
+  /// No description provided for @migLeadList.
+  ///
+  /// In en, this message translates to:
+  /// **'FitSanny now has a list of {count} exercises, each with a 3D preview.'**
+  String migLeadList(int count);
+
+  /// No description provided for @migLeadCompared.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{We compared your {n} exercise with it.} other{We compared your {n} exercises with it.}}'**
+  String migLeadCompared(int n);
+
+  /// No description provided for @migMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'matched to the exercise list'**
+  String get migMatched;
+
+  /// No description provided for @migMatchedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Same exercises, same history. Your logs, trainings and goals keep working as before.'**
+  String get migMatchedBody;
+
+  /// No description provided for @migArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'kept under Archived'**
+  String get migArchived;
+
+  /// No description provided for @migArchivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They stay in your history, and you can still pick them when you add an exercise.'**
+  String get migArchivedBody;
+
+  /// No description provided for @migReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the {n} matches'**
+  String migReview(int n);
+
+  /// No description provided for @migReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick an exercise to keep it under Archived instead.'**
+  String get migReviewHint;
+
+  /// No description provided for @migMatchedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to: {name}'**
+  String migMatchedTo(String name);
+
+  /// No description provided for @migDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get migDone;
+
+  /// No description provided for @migCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} matched, {a} kept under Archived'**
+  String migCount(int m, int a);
+
+  /// No description provided for @migConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get migConfirm;
+
+  /// No description provided for @migWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating…'**
+  String get migWorking;
+
+  /// No description provided for @migTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get migTryAgain;
+
+  /// No description provided for @migAllSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your exercises are updated'**
+  String get migAllSet;
+
+  /// No description provided for @migAllSetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to the exercise list: {m}. Kept under Archived: {a}. Your logs look the same as before.'**
+  String migAllSetBody(int m, int a);
+
+  /// No description provided for @migContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get migContinue;
+
+  /// No description provided for @migError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t finish updating'**
+  String get migError;
+
+  /// No description provided for @migErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your exercises are exactly as they were. Try again when you’re ready.'**
+  String get migErrorBody;
+
+  /// No description provided for @previewBodyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3D preview body'**
+  String get previewBodyTitle;
+
+  /// No description provided for @previewBodyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used in exercise previews.'**
+  String get previewBodyHint;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @licences.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licences;
+
+  /// No description provided for @licencesRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence texts'**
+  String get licencesRegion;
+
+  /// No description provided for @licenceSection1.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises, animations and body models'**
+  String get licenceSection1;
+
+  /// No description provided for @licenceSection2.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym machine and bench models (gym3d)'**
+  String get licenceSection2;
+
+  /// No description provided for @muscleAbductors.
+  ///
+  /// In en, this message translates to:
+  /// **'Abductors'**
+  String get muscleAbductors;
+
+  /// No description provided for @muscleAdductors.
+  ///
+  /// In en, this message translates to:
+  /// **'Adductors'**
+  String get muscleAdductors;
+
+  /// No description provided for @muscleBiceps.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps'**
+  String get muscleBiceps;
+
+  /// No description provided for @muscleCalves.
+  ///
+  /// In en, this message translates to:
+  /// **'Calves'**
+  String get muscleCalves;
+
+  /// No description provided for @muscleChest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get muscleChest;
+
+  /// No description provided for @muscleCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Core'**
+  String get muscleCore;
+
+  /// No description provided for @muscleForearms.
+  ///
+  /// In en, this message translates to:
+  /// **'Forearms'**
+  String get muscleForearms;
+
+  /// No description provided for @muscleFrontDelts.
+  ///
+  /// In en, this message translates to:
+  /// **'Front Delts'**
+  String get muscleFrontDelts;
+
+  /// No description provided for @muscleGlutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Glutes'**
+  String get muscleGlutes;
+
+  /// No description provided for @muscleHamstrings.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamstrings'**
+  String get muscleHamstrings;
+
+  /// No description provided for @muscleHipFlexors.
+  ///
+  /// In en, this message translates to:
+  /// **'Hip Flexors'**
+  String get muscleHipFlexors;
+
+  /// No description provided for @muscleLats.
+  ///
+  /// In en, this message translates to:
+  /// **'Lats'**
+  String get muscleLats;
+
+  /// No description provided for @muscleLowerBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower Back'**
+  String get muscleLowerBack;
+
+  /// No description provided for @muscleNeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck'**
+  String get muscleNeck;
+
+  /// No description provided for @muscleObliques.
+  ///
+  /// In en, this message translates to:
+  /// **'Obliques'**
+  String get muscleObliques;
+
+  /// No description provided for @muscleQuads.
+  ///
+  /// In en, this message translates to:
+  /// **'Quads'**
+  String get muscleQuads;
+
+  /// No description provided for @muscleRearDelts.
+  ///
+  /// In en, this message translates to:
+  /// **'Rear Delts'**
+  String get muscleRearDelts;
+
+  /// No description provided for @muscleSideDelts.
+  ///
+  /// In en, this message translates to:
+  /// **'Side Delts'**
+  String get muscleSideDelts;
+
+  /// No description provided for @muscleTibialis.
+  ///
+  /// In en, this message translates to:
+  /// **'Tibialis'**
+  String get muscleTibialis;
+
+  /// No description provided for @muscleTraps.
+  ///
+  /// In en, this message translates to:
+  /// **'Traps'**
+  String get muscleTraps;
+
+  /// No description provided for @muscleTriceps.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps'**
+  String get muscleTriceps;
+
+  /// No description provided for @muscleUpperBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper Back'**
+  String get muscleUpperBack;
 }
 
 class _AppLocalizationsDelegate

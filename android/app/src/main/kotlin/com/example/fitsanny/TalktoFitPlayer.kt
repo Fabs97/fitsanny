@@ -5,7 +5,7 @@ package com.fabs.fitsanny
 // Contract with lib/components/talktofit_player.dart:
 //   view type  "talktofit/player-view", creation params {"dataDir": String}: the folder with catalog.json, clips/, rigs/ ...
 //   channel    "talktofit/player", one channel for all views; every call carries "viewId".
-//   Dart -> native  load(viewId, exerciseId, sex "male"|"female"), setSpeed(viewId, speed),
+//   Dart -> native  load(viewId, exerciseId, sex "male"|"female"), setSpeed(viewId, speed), setPlaying(viewId, playing Boolean),
 //                   selectMuscle(viewId, muscle Int? where 1 is the first muscle, null shows all),
 //                   setMistake(viewId, mistakeId String?, wrong Boolean = true), dispose(viewId)
 //   native -> Dart  ready(viewId), error(viewId, message), muscle(viewId, muscle Int; 0 is none)
@@ -57,6 +57,13 @@ class TalktoFitPlayerPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 val speed = call.argument<Double>("speed")
                 if (speed == null) result.error("bad_args", "speed is required", null) else {
                     view.player.speed = speed.toFloat()
+                    result.success(null)
+                }
+            }
+            "setPlaying" -> {
+                val playing = call.argument<Boolean>("playing")
+                if (playing == null) result.error("bad_args", "playing is required", null) else {
+                    view.player.playing = playing
                     result.success(null)
                 }
             }

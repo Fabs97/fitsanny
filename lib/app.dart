@@ -1,4 +1,5 @@
 import 'package:fitsanny/router.dart';
+import 'package:fitsanny/pages/migration/catalog_migration_page.dart';
 import 'package:fitsanny/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -21,6 +22,8 @@ class App extends StatelessWidget {
           darkTheme: appDarkTheme,
           themeMode: ThemeMode.system,
           routerConfig: router,
+          builder: (context, child) =>
+              CatalogMigrationGate(child: child ?? const SizedBox.shrink()),
           locale: state.locale,
           localizationsDelegates: const [
             AppLocalizations.delegate,

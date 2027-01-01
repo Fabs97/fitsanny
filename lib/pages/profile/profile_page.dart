@@ -2,9 +2,11 @@ import 'package:fitsanny/bloc/database/database_cubit.dart';
 import 'package:fitsanny/bloc/settings/settings_cubit.dart';
 import 'package:fitsanny/bloc/settings/settings_state.dart';
 import 'package:fitsanny/components/app_dropdown.dart';
+import 'package:fitsanny/components/licences_dialog.dart';
 import 'package:fitsanny/components/list_card.dart';
 import 'package:fitsanny/l10n/app_localizations.dart';
 import 'package:fitsanny/services/file_service.dart';
+import 'package:fitsanny/services/talktofit/talktofit_download_service.dart';
 import 'package:fitsanny/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -26,78 +28,138 @@ class _ProfilePageState extends State<ProfilePage> {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.profileTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+      body: Column(
         children: [
-          ListCard(
-            children: [
-              ListTile(
-                leading: const Icon(Icons.flag_outlined),
-                title: Text(l10n.profileGoalsLabel),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  context.push('/profile/goals');
-                },
+          Expanded(child: _buildList(context, l10n)),
+          SafeArea(
+            top: false,
+            child: TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () => LicencesDialog.show(context),
+              child: Text(
+                l10n.licences,
+                style: const TextStyle(decoration: TextDecoration.underline),
               ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            l10n.settingsTitle,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          ListCard(
-            children: [
-              BlocBuilder<SettingsCubit, SettingsState>(
-                builder: (context, state) => ListTile(
-                  title: Text(l10n.languageLabel),
-                  trailing: Semantics(
-                    label: l10n.languageLabel,
-                    child: AppDropdown<String>(
-                      borderless: true,
-                      value: state.locale.languageCode,
-                      items: const {
-                        'en': 'English',
-                        'de': 'Deutsch',
-                        'it': 'Italiano',
-                      },
-                      onChanged: (code) {
-                        if (code != null) {
-                          context.read<SettingsCubit>().changeLanguage(
-                            Locale(code),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                ),
-              ),
-              ListTile(
-                title: Text(l10n.exportData),
-                subtitle: Text(l10n.exportDataHint),
-                enabled: !_exporting,
-                trailing: _exporting
-                    ? const SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.download),
-                onTap: _exporting
-                    ? null
-                    : () {
-                        HapticFeedback.selectionClick();
-                        _exportDatabase(context);
-                      },
-              ),
-            ],
+            ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildList(BuildContext context, AppLocalizations l10n) {
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      children: [
+        ListCard(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.flag_outlined),
+              title: Text(l10n.profileGoalsLabel),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                HapticFeedback.selectionClick();
+                context.push('/profile/goals');
+              },
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          l10n.settingsTitle,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        ListCard(
+          children: [
+            BlocBuilder<SettingsCubit, SettingsState>(
+              builder: (context, state) => ListTile(
+                title: Text(l10n.languageLabel),
+                trailing: Semantics(
+                  label: l10n.languageLabel,
+                  child: AppDropdown<String>(
+                    borderless: true,
+                    value: state.locale.languageCode,
+                    items: const {
+                      'en': 'English',
+                      'de': 'Deutsch',
+                      'it': 'Italiano',
+                    },
+                    onChanged: (code) {
+                      if (code != null) {
+                        context.read<SettingsCubit>().changeLanguage(
+                          Locale(code),
+                        );
+                      }
+                    },
+                  ),
+                ),
+              ),
+            ),
+            BlocBuilder<SettingsCubit, SettingsState>(
+              buildWhen: (a, b) => a.previewBody != b.previewBody,
+              builder: (context, state) => Column(
+                children: [
+                  ListTile(
+                    title: Text(l10n.previewBodyTitle),
+                    subtitle: Text(l10n.previewBodyHint),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.md,
+                      0,
+                      AppSpacing.md,
+                      AppSpacing.md,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<TalkToFitBody>(
+                        segments: [
+                          ButtonSegment(
+                            value: TalkToFitBody.female,
+                            label: Text(l10n.female),
+                          ),
+                          ButtonSegment(
+                            value: TalkToFitBody.male,
+                            label: Text(l10n.male),
+                          ),
+                        ],
+                        selected: {state.previewBody},
+                        onSelectionChanged: (selection) {
+                          HapticFeedback.selectionClick();
+                          context.read<SettingsCubit>().changePreviewBody(
+                            selection.single,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(
+              title: Text(l10n.exportData),
+              subtitle: Text(l10n.exportDataHint),
+              enabled: !_exporting,
+              trailing: _exporting
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.download),
+              onTap: _exporting
+                  ? null
+                  : () {
+                      HapticFeedback.selectionClick();
+                      _exportDatabase(context);
+                    },
+            ),
+          ],
+        ),
+      ],
     );
   }
 

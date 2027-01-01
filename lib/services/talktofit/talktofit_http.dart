@@ -39,11 +39,16 @@ class DartIoTalkToFitHttpClient implements TalkToFitHttpClient {
   Future<TalkToFitHttpResponse> get(Uri url) async {
     final request = await _client.getUrl(url);
     final response = await request.close();
+    // The header names the bytes on the wire. When the client decompresses on
+    // the fly (gzip from raw.githubusercontent.com), the body is longer than
+    // that, so the length says nothing about what the stream delivers.
+    final decompressed =
+        response.compressionState ==
+        HttpClientResponseCompressionState.decompressed;
     return TalkToFitHttpResponse(
       statusCode: response.statusCode,
-      // -1 means unknown. It is also -1 when the client decompresses on the
-      // fly, so the downloader never trusts a length it cannot compare.
-      contentLength: response.contentLength >= 0
+      // -1 means unknown.
+      contentLength: !decompressed && response.contentLength >= 0
           ? response.contentLength
           : null,
       body: response,

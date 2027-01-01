@@ -4,7 +4,22 @@ final String createExerciseNameTableQuery =
     '''
 CREATE TABLE ${getDatabaseTable(DatabaseTablesEnum.exerciseName)}(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT UNIQUE
+  name TEXT UNIQUE,
+  catalog_id TEXT,
+  archived INTEGER NOT NULL DEFAULT 0
+)
+''';
+
+/// One row once the one-time mapping of user exercises to the catalog ran.
+/// No row means it is still pending.
+final String createCatalogMigrationTableQuery =
+    '''
+CREATE TABLE IF NOT EXISTS ${getDatabaseTable(DatabaseTablesEnum.catalogMigration)}(
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  catalog_version TEXT NOT NULL,
+  matched INTEGER NOT NULL,
+  archived INTEGER NOT NULL,
+  completed_at TEXT NOT NULL
 )
 ''';
 

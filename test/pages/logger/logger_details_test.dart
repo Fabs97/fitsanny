@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:fitsanny/bloc/exercise_name/exercise_name_cubit.dart';
+import 'package:fitsanny/bloc/exercise_picker/exercise_picker_cubit.dart';
 import 'package:fitsanny/bloc/log/log_cubit.dart';
 import 'package:fitsanny/model/exercise.dart';
 import 'package:fitsanny/model/exercise_name.dart';
@@ -18,6 +19,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:fitsanny/l10n/app_localizations.dart';
+
+import '../../helpers/fake_exercise_picker_cubit.dart';
 
 // Fake Cubits
 class FakeLoggerCubit extends Cubit<LoggerState> implements LoggerCubit {
@@ -126,6 +129,12 @@ Future<FakeLogCubit> _pumpNewLog(
         ),
         BlocProvider<LogCubit>.value(value: logCubit),
         BlocProvider<ExerciseNameCubit>.value(value: exerciseNames),
+        BlocProvider<ExercisePickerCubit>.value(
+          value: FakeExercisePickerCubit.ofNames(const [
+            ExerciseName(id: 5, name: 'Dips'),
+            ExerciseName(id: 6, name: 'Face pull'),
+          ]),
+        ),
       ],
       child: MaterialApp(
         theme: appTheme,

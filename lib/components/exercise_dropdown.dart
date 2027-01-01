@@ -1,10 +1,14 @@
 import 'package:fitsanny/bloc/exercise_name/exercise_name_cubit.dart';
+import 'package:fitsanny/bloc/exercise_picker/exercise_picker_cubit.dart';
 import 'package:fitsanny/bloc/training/training_cubit.dart';
+import 'package:fitsanny/components/exercise_picker_row.dart';
 import 'package:fitsanny/l10n/app_localizations.dart';
 import 'package:fitsanny/pages/training/exercise_form.dart';
+import 'package:fitsanny/repositories/exercise_picker_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:go_router/go_router.dart';
 
 class ExerciseDropdown extends StatefulWidget {
   const ExerciseDropdown({
@@ -27,6 +31,55 @@ class _ExerciseDropdownState extends State<ExerciseDropdown> {
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  /// The picker rows for what is typed in the search view.
+  Future<List<Widget>> _suggestions(
+    BuildContext context,
+    SearchController controller,
+    FormFieldState<int> field,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final picker = context.read<ExercisePickerCubit>();
+    final items = await picker.search(controller.text);
+    final state = picker.state;
+    if (state is ExercisePickerError) {
+      return [ListTile(title: Text(l10n.errorPrefix(state.message)))];
+    }
+    if (items.isEmpty) {
+      return [ListTile(title: Text(l10n.noExercisesFound))];
+    }
+    return pickerRows(
+      items,
+      onTap: (item) => _choose(context, controller, field, item),
+      onPreview: (item) {
+        final catalog = item.catalog;
+        if (catalog != null) context.push('/exercise', extra: catalog);
+      },
+    );
+  }
+
+  Future<void> _choose(
+    BuildContext context,
+    SearchController controller,
+    FormFieldState<int> field,
+    PickerItem item,
+  ) async {
+    final picker = context.read<ExercisePickerCubit>();
+    final names = context.read<ExerciseNameCubit>();
+    final training = context.read<TrainingCubit>();
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      final id = await picker.choose(item);
+      // The form shows the stored name, so the name list must know the id.
+      await names.loadExerciseNames();
+      training.changeExerciseInNewTraining(widget.exerciseIndex, id);
+      field.didChange(id);
+      controller.closeView(item.name);
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errorPrefix('$e'))));
+    }
   }
 
   @override
@@ -108,47 +161,11 @@ class _ExerciseDropdownState extends State<ExerciseDropdown> {
                                   BuildContext context,
                                   SearchController controller,
                                 ) {
-                                  if (exerciseNameState
-                                      is! ExerciseNamesLoaded) {
-                                    return [
-                                      ListTile(title: Text(l10n.loading)),
-                                    ];
-                                  }
-
-                                  final String input = controller.value.text
-                                      .toLowerCase();
-                                  final filtered = exerciseNameState
-                                      .exerciseNames
-                                      .where((e) {
-                                        return e.name.toLowerCase().contains(
-                                          input,
-                                        );
-                                      })
-                                      .toList();
-
-                                  if (filtered.isEmpty) {
-                                    return [
-                                      ListTile(
-                                        title: Text(l10n.noExercisesFound),
-                                      ),
-                                    ];
-                                  }
-
-                                  return filtered.map((e) {
-                                    return ListTile(
-                                      title: Text(e.name),
-                                      onTap: () {
-                                        context
-                                            .read<TrainingCubit>()
-                                            .changeExerciseInNewTraining(
-                                              widget.exerciseIndex,
-                                              e.id,
-                                            );
-                                        field.didChange(e.id);
-                                        controller.closeView(e.name);
-                                      },
-                                    );
-                                  }).toList();
+                                  return _suggestions(
+                                    context,
+                                    controller,
+                                    field,
+                                  );
                                 },
                           ),
                         ),

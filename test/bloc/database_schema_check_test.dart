@@ -31,7 +31,7 @@ void main() {
   Future<void> createDatabase(List<String> queries) async {
     final database = await openDatabase(
       join(directory.path, 'fitsanny.db'),
-      version: 6,
+      version: DatabaseCubit.version,
       onCreate: (db, version) async {
         for (final query in queries) {
           await db.execute(query);
@@ -72,6 +72,33 @@ void main() {
 
     expect(cubit.state, isA<LoadedDatabaseState>());
   });
+
+  test(
+    'missing catalog columns and table are added and rows are kept',
+    () async {
+      await createDatabase([
+        'CREATE TABLE exercise_name(id INTEGER PRIMARY KEY AUTOINCREMENT, '
+            'name TEXT UNIQUE)',
+        createExerciseTableQuery,
+        createTrainingTableQuery,
+        createTrainingExercisesTableQuery,
+        createLoggerTableQuery,
+        createSetTableQuery,
+        createGoalTableQuery,
+        "INSERT INTO exercise_name (id, name) VALUES (1, 'Squat')",
+      ]);
+
+      await cubit.initializeDatabase();
+
+      expect(cubit.state, isA<LoadedDatabaseState>());
+      final database = cubit.database!;
+      expect(await database.query('exercise_name'), [
+        {'id': 1, 'name': 'Squat', 'catalog_id': null, 'archived': 0},
+      ]);
+      // Mapping still ahead: the user has an exercise.
+      expect(await database.query('catalog_migration'), isEmpty);
+    },
+  );
 
   test('missing migration columns are added and rows are kept', () async {
     await createDatabase([

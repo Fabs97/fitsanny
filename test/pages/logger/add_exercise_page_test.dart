@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:fitsanny/bloc/exercise_name/exercise_name_cubit.dart';
+import 'package:fitsanny/bloc/exercise_picker/exercise_picker_cubit.dart';
 import 'package:fitsanny/bloc/log/log_cubit.dart';
 import 'package:fitsanny/l10n/app_localizations.dart';
 import 'package:fitsanny/model/exercise_name.dart';
@@ -11,6 +12,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../helpers/fake_exercise_picker_cubit.dart';
+
 class _LogCubit extends MockCubit<LogState> implements LogCubit {}
 
 class _ExerciseNameCubit extends MockCubit<ExerciseNamesState>
@@ -19,6 +22,7 @@ class _ExerciseNameCubit extends MockCubit<ExerciseNamesState>
 void main() {
   late _LogCubit log;
   late _ExerciseNameCubit names;
+  late FakeExercisePickerCubit picker;
   ExerciseName? picked;
 
   setUp(() {
@@ -51,6 +55,11 @@ void main() {
       ]),
     );
     when(names.loadExerciseNames).thenAnswer((_) async {});
+    picker = FakeExercisePickerCubit.ofNames(const [
+      ExerciseName(id: 1, name: 'Deadlift'),
+      ExerciseName(id: 2, name: 'Dips'),
+      ExerciseName(id: 3, name: 'Face pull'),
+    ]);
   });
 
   Future<void> pump(WidgetTester tester) async {
@@ -59,6 +68,7 @@ void main() {
         providers: [
           BlocProvider<LogCubit>.value(value: log),
           BlocProvider<ExerciseNameCubit>.value(value: names),
+          BlocProvider<ExercisePickerCubit>.value(value: picker),
         ],
         child: MaterialApp(
           theme: appTheme,

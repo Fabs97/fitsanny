@@ -73,6 +73,19 @@ void main() {
       ]);
     });
 
+    test('setPlaying pauses and resumes the loop', () async {
+      final controller = TalktoFitPlayerController(8);
+
+      await controller.setPlaying(false);
+      await controller.setPlaying(true);
+
+      expect(calls.map((c) => c.method), ['setPlaying', 'setPlaying']);
+      expect(calls.map((c) => c.arguments), [
+        {'viewId': 8, 'playing': false},
+        {'viewId': 8, 'playing': true},
+      ]);
+    });
+
     test('a native error reaches the caller as a PlatformException', () async {
       reply = (call) =>
           throw PlatformException(code: 'unknown_exercise', message: 'x');
@@ -220,6 +233,56 @@ void main() {
       calls.clear();
       await tester.pumpWidget(const SizedBox());
       expect(calls.map((c) => c.method), ['dispose']);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('pauses after load when asked, and follows the flag', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform_views,
+        (call) async => call.method == 'create' ? 0 : null,
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform_views,
+          null,
+        ),
+      );
+
+      Widget app({required bool playing}) => MaterialApp(
+        home: SizedBox(
+          width: 300,
+          height: 300,
+          child: TalktoFitPlayer(
+            dataDir: '/data',
+            exerciseId: 'barbell-squat',
+            playing: playing,
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(app(playing: false));
+      await tester.pump();
+      await tester.pump();
+      // The player plays after a load, so the pause is sent once it is ready.
+      expect(calls.map((c) => c.method), ['load', 'setSpeed']);
+      final viewId = calls.first.arguments['viewId'] as int;
+
+      calls.clear();
+      await fromNative('ready', {'viewId': viewId, 'value': null});
+      expect(calls.map((c) => c.method), [
+        'selectMuscle',
+        'setMistake',
+        'setPlaying',
+      ]);
+      expect(calls.last.arguments, {'viewId': viewId, 'playing': false});
+
+      calls.clear();
+      await tester.pumpWidget(app(playing: true));
+      expect(calls.map((c) => c.method), ['setPlaying']);
+      expect(calls.single.arguments, {'viewId': viewId, 'playing': true});
       debugDefaultTargetPlatformOverride = null;
     });
   });

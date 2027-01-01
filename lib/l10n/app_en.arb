@@ -667,5 +667,175 @@
       }
     }
   },
-  "announceAllSetsLogged": "All sets logged. Save the log."
+  "announceAllSetsLogged": "All sets logged. Save the log.",
+  "pickerPreviewTooltip": "Preview {name} in 3D",
+  "@pickerPreviewTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archivedGroup": "Archived",
+  "archivedUsedLogs": "{count, plural, one{Used in {count} log} other{Used in {count} logs}}",
+  "@archivedUsedLogs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archivedUnused": "Not used in any log",
+  "yourExercise": "Your exercise",
+  "createNamed": "Create “{q}”",
+  "@createNamed": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "playerPlay": "Play",
+  "playerPause": "Pause",
+  "playerDownloading": "Downloading… {p}%",
+  "@playerDownloading": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "playerBodyLine": "Body: {body}. Change it in Profile.",
+  "@playerBodyLine": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "playerStageLabel": "3D exercise preview",
+  "mistakeStage": "Common mistake: {label}",
+  "@mistakeStage": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "formLabel": "Form",
+  "formGood": "Good form",
+  "formMistake": "Common mistake",
+  "whichMistake": "Which mistake",
+  "speedLabel": "Speed",
+  "musclesTitle": "Muscles",
+  "muscleMain": "Main",
+  "muscleSupport": "Support",
+  "infoApprox": "Animation is an approximation; the body may overlap equipment slightly.",
+  "infoColours": "Colours show which muscles work and roughly how hard, not measured activation.",
+  "aboutTitle": "About these animations",
+  "aboutBody": "Movements are calculated from key poses, not recorded, and the body model has no toe joint. Fast lifts can look soft. This is not medical advice. The mistake views show common form errors; they are not coaching or injury advice.",
+  "openFailedTitle": "Couldn’t load the animation",
+  "openFailedBody": "The download didn’t finish. Please try again.",
+  "noConnectionTitle": "No connection",
+  "noConnectionBody": "Connect to Wi-Fi or mobile data to load this animation. Animations you have already opened work offline.",
+  "retry": "Retry",
+  "close": "Close",
+  "migTitle": "Your exercises",
+  "migLeadList": "FitSanny now has a list of {count} exercises, each with a 3D preview.",
+  "@migLeadList": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "migLeadCompared": "{n, plural, one{We compared your {n} exercise with it.} other{We compared your {n} exercises with it.}}",
+  "@migLeadCompared": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "migMatched": "matched to the exercise list",
+  "migMatchedBody": "Same exercises, same history. Your logs, trainings and goals keep working as before.",
+  "migArchived": "kept under Archived",
+  "migArchivedBody": "They stay in your history, and you can still pick them when you add an exercise.",
+  "migReview": "Review the {n} matches",
+  "@migReview": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "migReviewHint": "Untick an exercise to keep it under Archived instead.",
+  "migMatchedTo": "Matched to: {name}",
+  "@migMatchedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "migDone": "Done",
+  "migCount": "{m} matched, {a} kept under Archived",
+  "@migCount": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "a": {
+        "type": "int"
+      }
+    }
+  },
+  "migConfirm": "Confirm",
+  "migWorking": "Updating…",
+  "migTryAgain": "Try again",
+  "migAllSet": "Your exercises are updated",
+  "migAllSetBody": "Matched to the exercise list: {m}. Kept under Archived: {a}. Your logs look the same as before.",
+  "@migAllSetBody": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "a": {
+        "type": "int"
+      }
+    }
+  },
+  "migContinue": "Continue",
+  "migError": "We couldn’t finish updating",
+  "migErrorBody": "Your exercises are exactly as they were. Try again when you’re ready.",
+  "previewBodyTitle": "3D preview body",
+  "previewBodyHint": "Used in exercise previews.",
+  "female": "Female",
+  "male": "Male",
+  "licences": "Licences",
+  "licencesRegion": "Licence texts",
+  "licenceSection1": "Exercises, animations and body models",
+  "licenceSection2": "Gym machine and bench models (gym3d)",
+  "muscleAbductors": "Abductors",
+  "muscleAdductors": "Adductors",
+  "muscleBiceps": "Biceps",
+  "muscleCalves": "Calves",
+  "muscleChest": "Chest",
+  "muscleCore": "Core",
+  "muscleForearms": "Forearms",
+  "muscleFrontDelts": "Front Delts",
+  "muscleGlutes": "Glutes",
+  "muscleHamstrings": "Hamstrings",
+  "muscleHipFlexors": "Hip Flexors",
+  "muscleLats": "Lats",
+  "muscleLowerBack": "Lower Back",
+  "muscleNeck": "Neck",
+  "muscleObliques": "Obliques",
+  "muscleQuads": "Quads",
+  "muscleRearDelts": "Rear Delts",
+  "muscleSideDelts": "Side Delts",
+  "muscleTibialis": "Tibialis",
+  "muscleTraps": "Traps",
+  "muscleTriceps": "Triceps",
+  "muscleUpperBack": "Upper Back"
 }

@@ -1,11 +1,14 @@
 import 'package:fitsanny/bloc/exercise_name/exercise_name_cubit.dart';
+import 'package:fitsanny/bloc/exercise_picker/exercise_picker_cubit.dart';
 import 'package:fitsanny/bloc/log/log_cubit.dart';
+import 'package:fitsanny/components/exercise_picker_row.dart';
 import 'package:fitsanny/components/labeled_field.dart';
 import 'package:fitsanny/components/list_card.dart';
 import 'package:fitsanny/l10n/app_localizations.dart';
 import 'package:fitsanny/model/exercise_name.dart';
 import 'package:fitsanny/model/recent_exercise.dart';
 import 'package:fitsanny/pages/training/exercise_form.dart';
+import 'package:fitsanny/repositories/exercise_picker_repository.dart';
 import 'package:fitsanny/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +32,7 @@ class _AddExercisePageState extends State<AddExercisePage> {
   void initState() {
     super.initState();
     context.read<ExerciseNameCubit>().loadExerciseNames();
+    context.read<ExercisePickerCubit>().search('');
     _loadRecent();
   }
 
@@ -47,6 +51,32 @@ class _AddExercisePageState extends State<AddExercisePage> {
     HapticFeedback.selectionClick();
     Navigator.pop(context, exercise);
   }
+
+  /// Library rows nobody picked yet are stored first, under the library name.
+  Future<void> _pickItem(PickerItem item) async {
+    final existing = item.exerciseName;
+    if (existing != null) return _pick(existing);
+    HapticFeedback.selectionClick();
+    final picker = context.read<ExercisePickerCubit>();
+    final names = context.read<ExerciseNameCubit>();
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      final id = await picker.choose(item);
+      await names.loadExerciseNames();
+      final state = names.state;
+      if (!mounted || state is! ExerciseNamesLoaded) return;
+      Navigator.pop(context, state.exerciseNames.firstWhere((e) => e.id == id));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errorPrefix('$e'))));
+    }
+  }
+
+  Widget _row(PickerItem item) => ExercisePickerRow(
+    item: item,
+    onTap: () => _pickItem(item),
+    trailing: const Icon(Icons.add),
+  );
 
   void _create() {
     showDialog<void>(
@@ -90,14 +120,6 @@ class _AddExercisePageState extends State<AddExercisePage> {
           if (state is! ExerciseNamesLoaded) {
             return const Center(child: CircularProgressIndicator());
           }
-          final all =
-              state.exerciseNames
-                  .where((e) => e.name.toLowerCase().contains(query))
-                  .toList()
-                ..sort(
-                  (a, b) =>
-                      a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-                );
           final namesById = {for (final e in state.exerciseNames) e.id: e};
           // Recent shows while the search is empty; a search lists matches only.
           final recent = query.isEmpty
@@ -113,7 +135,10 @@ class _AddExercisePageState extends State<AddExercisePage> {
                 label: l10n.exerciseLabel,
                 child: TextField(
                   controller: _search,
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (value) {
+                    setState(() {});
+                    context.read<ExercisePickerCubit>().search(value.trim());
+                  },
                   decoration: InputDecoration(
                     hintText: l10n.searchExercisesHint,
                     prefixIcon: const Icon(Icons.search),
@@ -137,27 +162,49 @@ class _AddExercisePageState extends State<AddExercisePage> {
               ],
               const SizedBox(height: AppSpacing.lg),
               _SectionTitle(l10n.allExercises),
-              if (all.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: Text(
-                    l10n.noExercisesFound,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                )
-              else
-                ListCard(
-                  children: [
-                    for (final e in all)
-                      ListTile(
-                        title: Text(e.name),
-                        trailing: const Icon(Icons.add),
-                        onTap: () => _pick(e),
+              BlocBuilder<ExercisePickerCubit, ExercisePickerState>(
+                builder: (context, picker) {
+                  if (picker is! ExercisePickerLoaded) {
+                    return picker is ExercisePickerError
+                        ? Text(l10n.errorPrefix(picker.message))
+                        : const Center(child: CircularProgressIndicator());
+                  }
+                  final items = picker.items;
+                  if (items.isEmpty) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppSpacing.md,
                       ),
-                  ],
-                ),
+                      child: Text(
+                        l10n.noExercisesFound,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    );
+                  }
+                  final archived = [
+                    for (final item in items)
+                      if (item.kind == PickerItemKind.archived) item,
+                  ];
+                  final rest = [
+                    for (final item in items)
+                      if (item.kind != PickerItemKind.archived) item,
+                  ];
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (rest.isNotEmpty)
+                        ListCard(children: [for (final i in rest) _row(i)]),
+                      if (archived.isNotEmpty) ...[
+                        const SizedBox(height: AppSpacing.lg),
+                        _SectionTitle(l10n.archivedGroup),
+                        ListCard(children: [for (final i in archived) _row(i)]),
+                      ],
+                    ],
+                  );
+                },
+              ),
             ],
           );
         },
